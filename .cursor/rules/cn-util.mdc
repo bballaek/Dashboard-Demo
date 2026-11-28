@@ -1,0 +1,19 @@
+---
+description: Compose conditional class names with the project's existing cn helper.
+globs: "app/**/*.tsx,components/**/*.tsx,lib/utils.ts"
+alwaysApply: false
+---
+
+# Class names
+
+- Import `cn` from `@/lib/utils` when combining conditional classes, CSS module classes, or a caller's `className`.
+- Use a plain string for a static class list. Do not rewrite untouched files just to change class syntax.
+- The current helper accepts strings, numbers, false, null, and undefined. It does not accept arrays or object syntax.
+- The current helper joins classes; it does not resolve conflicting Tailwind utilities. Make conflicting choices mutually exclusive.
+- Do not add `clsx` or `tailwind-merge`, or change helper behavior, without a concrete requirement.
+
+```tsx
+import { cn } from "@/lib/utils";
+
+<button className={cn(styles.button, active && styles.active, className)} />
+```

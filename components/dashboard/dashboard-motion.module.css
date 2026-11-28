@@ -1,0 +1,23 @@
+.menuPopup {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.menuPopup[data-starting-style],
+.menuPopup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPopup {
+    transition: opacity 100ms var(--ease-standard);
+  }
+
+  .menuPopup[data-starting-style],
+  .menuPopup[data-ending-style] {
+    transform: none;
+  }
+}

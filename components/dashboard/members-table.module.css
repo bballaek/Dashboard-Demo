@@ -1,0 +1,21 @@
+.searchField {
+  transform-origin: right center;
+  transition:
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+@starting-style {
+  .searchField {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    .searchField {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,105 @@
+.form {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--spacing-5);
+  min-width: 0;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--spacing-3);
+  min-width: 0;
+}
+
+.filters {
+  display: grid;
+  min-width: 0;
+  align-items: end;
+  gap: var(--spacing-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-inline-start: auto;
+}
+
+@container (min-width: 28rem) {
+  .filters {
+    grid-template-columns: minmax(5.25rem, 1fr) minmax(0, 2fr) minmax(4.75rem, 1fr);
+  }
+
+  .filters.filtersGroup {
+    grid-template-columns: minmax(5.25rem, 1fr) minmax(5.25rem, 1fr) minmax(0, 1.5fr);
+  }
+
+  .filters.filtersTwo {
+    grid-template-columns: minmax(5.25rem, 1fr) minmax(0, 1.5fr);
+  }
+}
+
+@container (min-width: 34rem) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .checkActions {
+    width: auto;
+    flex-wrap: nowrap;
+  }
+
+  .checkActions > div,
+  .checkActions > button {
+    width: auto;
+  }
+}
+
+@container (34rem <= width < 48rem) {
+  .toolbar,
+  .filters,
+  .actions,
+  .checkActions {
+    gap: var(--spacing-2);
+  }
+
+  .filters button {
+    gap: var(--spacing-1);
+    padding-inline: var(--spacing-2);
+  }
+
+  .actions > button,
+  .checkActions > button,
+  .checkActions > div > span {
+    padding-inline: var(--spacing-2);
+  }
+}
+
+@container (min-width: 48rem) {
+  .filters {
+    grid-template-columns: 7.5rem minmax(0, 1fr) 7.5rem;
+  }
+
+  .filters.filtersGroup {
+    grid-template-columns: 7.5rem 8.5rem minmax(0, 14rem);
+  }
+
+  .filters.filtersTwo {
+    grid-template-columns: 9rem minmax(0, 16rem);
+  }
+}
+
+@container (width < 30rem) {
+  .actions.stretchActions {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .stretchActions > button {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: var(--spacing-2);
+  }
+}

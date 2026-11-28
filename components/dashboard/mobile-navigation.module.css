@@ -1,0 +1,84 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--color-dashboard-surface);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-dashboard-surface);
+  color: var(--color-text);
+  outline: none;
+  transition: opacity var(--duration-normal) var(--ease-standard);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style],
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+}
+
+.header {
+  display: flex;
+  min-height: calc(3.5rem + env(safe-area-inset-top, 0px));
+  flex-shrink: 0;
+  align-items: center;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: var(--spacing-4);
+  padding-bottom: calc(var(--spacing-8) + env(safe-area-inset-bottom, 0px));
+}
+
+.header,
+.content {
+  padding-left: calc(var(--spacing-5) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--spacing-5) + env(safe-area-inset-right, 0px));
+}
+
+.popup a,
+.popup button,
+.popup [role="radio"] {
+  touch-action: manipulation;
+}
+
+/* Closing is shorter so navigation responds promptly. */
+.popup[data-ending-style] {
+  transition-duration: var(--duration-fast);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--duration-normal) var(--ease-standard),
+      transform var(--duration-normal) var(--ease-standard);
+  }
+
+  .popup[data-starting-style] .content,
+  .popup[data-ending-style] .content {
+    opacity: 0;
+    transform: translateY(var(--spacing-2));
+  }
+
+  .popup[data-ending-style] .content {
+    transition-duration: var(--duration-fast);
+  }
+}

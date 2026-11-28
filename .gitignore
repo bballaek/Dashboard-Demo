@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env*.local
+!.env.example
+.DS_Store
+.data/
+.pnpm-store/
+
+# Private local session audit
+.upskill/

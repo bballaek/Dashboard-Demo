@@ -1,0 +1,45 @@
+.top,
+.bottom {
+  transform-origin: 12px 12px;
+}
+
+.top {
+  transform: translateY(-4px);
+}
+
+.bottom {
+  transform: translateY(4px);
+}
+
+.icon[data-open] .top {
+  transform: rotate(45deg);
+}
+
+.icon[data-open] .bottom {
+  transform: rotate(-45deg);
+}
+
+/* The portalled close button starts with the same bars as the trigger. */
+[data-starting-style] .icon .top,
+[data-ending-style] .icon .top {
+  transform: translateY(-4px);
+}
+
+[data-starting-style] .icon .bottom,
+[data-ending-style] .icon .bottom {
+  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .top,
+  .bottom {
+    transition: transform var(--duration-normal) var(--ease-standard);
+  }
+
+  .icon:not([data-open]) .top,
+  .icon:not([data-open]) .bottom,
+  [data-ending-style] .icon .top,
+  [data-ending-style] .icon .bottom {
+    transition-duration: var(--duration-fast);
+  }
+}

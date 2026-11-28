@@ -1,0 +1,21 @@
+---
+description: Preserve the site's tokens, typography, accessibility, and shared UI conventions.
+globs: "app/**/*.tsx,app/**/*.css,components/**/*.tsx,components/**/*.css,content/**/*.mdx"
+alwaysApply: false
+---
+
+# Design system
+
+- Read `app/tokens.css` for root and theme values and `app/globals.css` for Tailwind mappings. Do not treat unfinished doc headings as implemented features.
+- Reuse existing components and semantic tokens before creating local values or parallel components.
+- Use Body 16px, UI 14px, and supporting text at least 12px, expressed in rem. Keep mobile text inputs at 16px.
+- Use Inter, Anuphan, and Geist Mono through the existing font tokens. Preserve self-hosting, swap, and fallback behavior.
+- Keep prose at 60–75ch where space permits; use balanced headings, pretty paragraphs, and tabular numbers for changing values.
+- Inline prose code uses Gray 100, a thin semantic border, and the code font. Do not restyle code blocks with inline-code rules.
+- For evenly inset nested surfaces, outer radius = inner radius + padding + actual border width. Treat large or asymmetric insets separately.
+- Use border for structure and shadow for elevation; reuse the existing shadow tokens and subtle panel treatment.
+- Use native buttons for actions and links for navigation. Label icon buttons and form controls, supply image alt text, and hide decorative icons from assistive technology.
+- Preserve keyboard support and visible focus. Native controls do not need duplicate activation key handlers.
+- Keep a stable polite live region for non-urgent async updates. Connect field errors with `aria-describedby` and `aria-invalid`.
+- Check text contrast (4.5:1 normal, 3:1 large), necessary control boundaries, mobile reflow, and reduced motion; distinguish measured checks from assumptions.
+- Consult the relevant `.agents/skills/better-typography/`, `better-ui/`, `better-colors/`, or `better-accessibility/` `SKILL.md` when implementing those details.

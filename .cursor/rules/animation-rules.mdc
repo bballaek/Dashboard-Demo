@@ -1,0 +1,20 @@
+---
+description: Give interface motion a clear purpose and preserve the site's established motion language.
+globs: "app/**/*.tsx,app/**/*.css,components/**/*.tsx,components/**/*.css,public/teardown/**/*.html"
+alwaysApply: false
+---
+
+# Animation behavior
+
+- Animate to explain a state change, provide feedback, or preserve spatial continuity. Keep frequent interactions instant or barely perceptible.
+- Reuse the duration/easing tokens in `app/globals.css` and the component's established pattern. Do not invent a parallel motion system.
+- Prefer CSS transitions for simple states. Use the existing `motion/react` library when layout, exit, or gesture behavior requires it.
+- State transitions must be interruptible and retarget from their current state. Do not restart a fixed keyframe sequence on every interaction.
+- Anchor popover motion to its trigger; preserve focus management and Escape behavior from Base UI.
+- Reuse `MotionIcon` for contextual icon swaps. Do not animate the default state on initial render.
+- Gate hover effects behind hover-capable pointers and provide keyboard/touch paths for every action.
+- Honor `prefers-reduced-motion`: replace travel, scale, and blur with restrained opacity feedback or an immediate state update.
+- Keep a visible static cue for selected, expanded, loading, success, and error states; motion must not carry meaning alone.
+- Verify open, close, rapid reversal, keyboard operation, and reduced motion for changed interactions.
+- Before building motion, read `.agents/skills/animate/SKILL.md`; for reviewing existing motion, read `.agents/skills/review-animations/SKILL.md`.
+- Apply `.cursor/rules/animation-performance.mdc` alongside these behavior rules.

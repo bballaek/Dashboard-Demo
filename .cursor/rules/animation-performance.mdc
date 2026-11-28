@@ -1,0 +1,16 @@
+---
+description: Keep web animations responsive and diagnose performance before optimizing.
+globs: "app/**/*.tsx,app/**/*.css,components/**/*.tsx,components/**/*.css,public/teardown/**/*.html"
+alwaysApply: false
+---
+
+# Animation performance
+
+- Prefer `transform` and `opacity`; name every transitioned property. Never use `transition: all`.
+- Avoid animating layout properties unless the interaction requires real layout changes. Explain the exception and verify it under load.
+- Use CSS transitions for simple states and the existing `motion/react` dependency for gestures, shared layout, and interruptible transitions.
+- Avoid React state updates on every animation frame. Use Motion values or refs for continuous visual updates.
+- Do not add `will-change` preemptively. Profile first, name the property, and remove temporary promotion when finished.
+- Keep blur effects small and local. Do not animate large blurred surfaces without measuring paint cost.
+- Do not claim device performance from desktop inspection alone; report the environment actually tested.
+- For diagnosis and implementation details, read `.agents/skills/animation-performance/SKILL.md`.

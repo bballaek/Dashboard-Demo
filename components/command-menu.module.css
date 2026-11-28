@@ -1,0 +1,238 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  min-height: 100dvh;
+  background: oklch(0 0 0 / 0.16);
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 41;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: max(1rem, 12vh) 1.25rem 1rem;
+  pointer-events: none;
+}
+
+.dialog {
+  pointer-events: auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: min(40rem, 100%);
+  max-height: min(36rem, calc(100dvh - max(2rem, 12vh) - 1rem));
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-custom), var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+
+.content {
+  display: grid;
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.searchBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--panel-padding);
+  background: var(--color-surface);
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  padding-inline: 0.625rem;
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--radius-panel-inner);
+  background: var(--color-gray-100);
+}
+
+.searchBox:focus-within {
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 1px var(--color-ring);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-gray-1200);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--color-gray-900);
+  opacity: 1;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.group {
+  display: grid;
+  padding-top: 0.375rem;
+}
+
+.groupLabel {
+  margin: 0;
+  padding: 0.375rem 0.625rem 0.25rem;
+  color: var(--color-gray-900);
+  font-size: var(--type-ui-size);
+  font-weight: 500;
+}
+
+.results {
+  display: grid;
+  margin: 0;
+  padding: 0 var(--panel-padding) var(--panel-padding);
+  list-style: none;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding-inline: 0.625rem;
+  border-radius: var(--radius-panel-inner);
+  color: var(--color-gray-1200);
+  font-size: var(--type-ui-size);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.result:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.resultIcon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gray-1100);
+}
+
+.resultLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activeResult {
+  background: var(--color-gray-300);
+}
+
+.activeResult .resultIcon {
+  color: var(--color-gray-1200);
+}
+
+.emptyState {
+  margin: 0;
+  padding: 1.5rem 0.625rem;
+  color: var(--color-gray-900);
+  font-size: var(--type-ui-size);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--color-gray-100);
+  color: var(--color-gray-900);
+  font-size: var(--type-ui-size);
+}
+
+.footerMark {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-gray-900);
+}
+
+.hints {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+  white-space: nowrap;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.hint kbd {
+  display: inline-grid;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  place-items: center;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--color-gray-400);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface);
+  color: var(--color-gray-1100);
+  font: inherit;
+  font-size: var(--type-ui-size);
+  line-height: 1;
+}
+
+@media (min-width: 40rem) {
+  .input {
+    font-size: var(--type-ui-size);
+  }
+}
+
+@media (hover: hover) {
+  .result:hover {
+    background: var(--color-gray-300);
+  }
+
+  .result:hover .resultIcon {
+    color: var(--color-gray-1200);
+  }
+}
+
+@media (max-width: 36rem) {
+  .viewport {
+    padding-inline: 0.75rem;
+  }
+
+  .dialog {
+    border-radius: var(--radius-lg);
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .hints {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--spacing-2);
+  }
+}

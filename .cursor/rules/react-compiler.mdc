@@ -1,0 +1,17 @@
+---
+description: Write pure React code and verify compiler configuration before assuming automatic memoization.
+globs: "app/**/*.tsx,components/**/*.tsx,lib/**/*.ts,next.config.ts,package.json"
+alwaysApply: false
+---
+
+# React Compiler
+
+- Inspect `next.config.ts` and `package.json` before assuming React Compiler is enabled. It was not enabled when this rule was created.
+- Keep render pure: do not mutate props, state, shared objects, or refs during rendering.
+- Follow the Rules of Hooks. Call hooks unconditionally at the top level of components and custom hooks.
+- Derive values during render rather than synchronizing derived state with an effect.
+- Use effects to synchronize with external systems; clean up subscriptions, timers, and observers.
+- Do not add `memo`, `useMemo`, or `useCallback` by habit. Keep them where measured cost or an API's stable-reference contract justifies them.
+- Do not remove existing memoization merely because a compiler might optimize it.
+- Do not enable the compiler, install its plugin, or change build configuration as part of routine UI work.
+- Before compiler configuration changes, read the relevant installed Next.js documentation under `node_modules/next/dist/docs/` and verify current compiler setup.

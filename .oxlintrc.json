@@ -1,0 +1,21 @@
+{
+  "extends": [
+    "./node_modules/outtrue/configs/recommended.json",
+    "./node_modules/@interfere/landmines/configs/recommended.json"
+  ],
+  "settings": {
+    "design-system": { "primitives": "src/design-system/primitives" }
+  },
+  "ignorePatterns": [".agents/**", ".next/**", "node_modules/**", ".pnpm-store/**"],
+  "rules": {
+    "design-system/layout-only-classname": ["error", { "primitives": ["@/src/design-system/primitives/"], "alias": { "@/": "" } }],
+    "design-system/one-way-imports": [
+      "error",
+      {
+        "alias": { "@/": "" },
+        "layers": ["src/design-system/primitives", "src/design-system/molecules", "components", "app"]
+      }
+    ],
+    "design-system/known-tokens": ["error", { "theme": ["app/globals.css"] }]
+  }
+}
