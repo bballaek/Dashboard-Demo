@@ -1,96 +1,48 @@
-# Dashboard Starter
+# Dashboard-Demo
 
-ชุด Dashboard ที่แยกจาก w-profile สำหรับนำไปเริ่มโปรเจกต์ใหม่ หรือคัดลอกส่วนประกอบไปยังแอป Next.js ที่มีอยู่
+A classroom dashboard demo built with Next.js, React, Base UI and Tailwind CSS v4. It runs entirely on mock data: there is no database, API or sign-in, and you do not need any environment variables.
 
-## โหมดเดโม
+## Getting started
 
-โปรเจกต์นี้ใช้ข้อมูลจำลองทั้งหมด ไม่มีฐานข้อมูล, API, ระบบ login และไม่ต้องตั้งค่า environment variables
-
-- ข้อมูลตั้งต้นอยู่ใน `lib/demo/seed.ts` และ `lib/demo/mock-data.ts`
-- `lib/demo/store.ts` เก็บข้อมูลในหน่วยความจำของแท็บ การแก้ไขจะหายเมื่อรีโหลดหน้า
-
-## เริ่มใช้งานแยก
-
-ใช้ Node.js 22 ขึ้นไป แล้วรันในโฟลเดอร์นี้
+Use Node.js 22.18 or later.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-เปิด http://localhost:3000/Dashboard หากพอร์ต 3000 ถูกใช้งาน ให้รัน `npm run dev -- --port 3001`
+Open http://localhost:3000/Dashboard. If port 3000 is taken, run `npm run dev -- --port 3001`.
 
-## สิ่งที่รวมมา
+## What's included
 
-- Sidebar ยุบและขยายได้ พร้อม overlay บนมือถือ
-- Navbar, subheader และพื้นที่เนื้อหาที่เลื่อนแยกจาก sidebar
-- หน้า Overview, Notes, Projects, Settings และ User Role
-- Search สำหรับค้นหาหน้าใน navigation พร้อมคีย์ลัด Cmd/Ctrl+K, ปิดด้วย Escape และคืน focus
-- ธีม light, dark และ system บันทึกใน localStorage ด้วย key `dashboard-theme`
-- Root tokens สี OKLCH, neutral palette, spacing, typography, radius, shadow และ motion
-- การ์ดโปรโมตกรอบสองชั้น พร้อมปุ่มสีอ่อน
-- Skills และ rules ที่ใช้ดูแล UI ของ Dashboard
-- package-lock.json สำหรับติดตั้ง dependencies ชุดเดียวกัน
+- Overview with student, group and assignment summaries
+- Student directory with CSV import and export
+- Groups: members, group overview and group check
+- Profile, Settings, User Role and Support pages
+- Collapsible sidebar, mobile navigation and page search (Cmd/Ctrl+K)
+- Light, dark and system themes, saved in `localStorage` under `dashboard-theme`
 
-## ไฟล์ที่ควรแก้ก่อนใช้
+## Demo data
 
-- `lib/dashboard-config.ts` ตั้งชื่อ workspace, ผู้ใช้ และการ์ดโปรโมต
-- `components/dashboard/nav.ts` ตั้งเส้นทาง, ชื่อเมนู และไอคอน เส้นทางปัจจุบันใช้ `/Dashboard` แบบตัว D ใหญ่
-- `app/tokens.css` ปรับค่าสีของ `:root` และ `.dark`
-- `app/globals.css` เชื่อม tokens กับ utilities ของ Tailwind และกำหนด base styles
-- `app/layout.tsx` ตั้ง metadata และฟอนต์ Inter/Anuphan
-- `app/Dashboard/*/page.tsx` ใส่ข้อมูลและการทำงานของโปรเจกต์จริง
+- Starting data lives in `lib/demo/seed.ts` and `lib/demo/mock-data.ts`.
+- `lib/demo/store.ts` keeps data in the browser tab's memory. Your changes are lost when you reload the page.
+- The User Role page uses sample members. It creates no real accounts, sends no email and enforces no permissions.
 
-ส่วนแบรนด์ถูกแทนด้วย Workspace และ Demo user สำหรับ starter นี้ การ์ดโปรโมตใช้ example.com และควรเปลี่ยน URL ใน config ก่อนเผยแพร่
+To use real data, replace the demo store with your own data layer, and add authentication and server-side authorization.
 
-หน้า User Role เป็นตัวอย่าง UI ข้อมูลสมาชิกและตัวเลือก role เป็นข้อมูลสาธิต ยังต้องเชื่อม backend, การบันทึก, authentication และ authorization ของโปรเจกต์ปลายทาง ปุ่ม Account ใน starter แสดงลิงก์ Dashboard และ Settings
+## Customizing
 
-## ย้ายไปยัง Next.js ที่มีอยู่
+| File | What to change |
+| --- | --- |
+| `lib/dashboard-config.ts` | Workspace name and sidebar card. Its link points to `example.com`, so update it before publishing. |
+| `components/dashboard/nav.ts` | Routes, menu labels and icons. Routes use `/Dashboard` with a capital D. |
+| `app/tokens.css` | Colors, spacing, typography, radius, shadows and motion for light and dark themes |
+| `app/globals.css` | Tailwind theme mapping and base styles |
+| `app/layout.tsx` | Page metadata and fonts |
 
-1. คัดลอก `components/dashboard`, `components/command-menu*`, `components/theme-toggle.tsx`, `lib/dashboard-config.ts` และ `lib/utils.ts`
-2. คัดลอก `app/Dashboard` หรือสร้าง route group แล้วใช้ `DashboardShell` เป็น layout ตามโครงสร้างแอปปลายทาง
-3. รวม tokens จาก `app/tokens.css` และ mapping `@theme inline` ใน globals.css เข้ากับ design system ปลายทาง ตรวจชื่อ token ที่ซ้ำก่อนรวม
-4. ให้ root layout ครอบด้วย `ThemeProvider` และวาง `themeScript` ใน head ตามตัวอย่าง app/layout.tsx หากมี theme provider อยู่แล้ว ให้เชื่อม Navbar กับตัวเดิม
-5. ตั้ง alias `@/*` ให้ชี้ root source ของแอป ตาม tsconfig.json ที่แนบมา
-6. ติดตั้ง dependencies และใช้ Tailwind v4 หากแอปปลายทางมี Tailwind/PostCSS อยู่แล้ว ให้ใช้ pipeline เดิม โดยนำเข้า tokens และ theme mapping เพิ่ม
-7. เชื่อมข้อมูลจริงและตั้งสิทธิ์เข้าถึง route ฝั่งเซิร์ฟเวอร์
+Fonts load through `next/font/google`, so the build needs access to Google Fonts. To build without it, switch to local fonts.
 
-## Dependencies
-
-ชุด runtime ใช้ Next.js, React, React DOM, Base UI สำหรับ account menu และ Lucide สำหรับไอคอน เวอร์ชันระบุใน package.json และล็อกใน package-lock.json
-
-เครื่องมือพัฒนาใช้ TypeScript, ESLint และ Tailwind v4 ผ่าน @tailwindcss/turbopack ตั้งค่าใน next.config.ts
-
-ฟอนต์ใช้ next/font/google ซึ่งดาวน์โหลดตอน build เครื่องที่ build จึงต้องเข้าถึง Google Fonts หรือเปลี่ยนเป็นฟอนต์ local ของโปรเจกต์
-
-## Tokens
-
-ค่าที่สืบทอดจากเว็บเดิมอยู่ใน tokens.css แบ่งเป็น primitive และ semantic
-
-- `--color-gray-100` ถึง `--color-gray-1200` เป็น neutral palette
-- `--color-canvas`, `--color-surface`, `--color-surface-muted` เป็นพื้นผิว
-- `--color-text`, `--color-text-muted` เป็นข้อความ
-- `--color-border`, `--color-ring`, `--color-primary` เป็นขอบ, focus และสีหลัก
-- `--color-success`, `--color-warning`, `--color-danger` เป็นสถานะ
-- `--color-dashboard-*` ใช้กำหนดพื้นผิว Dashboard โดยเฉพาะ
-- `--panel-padding`, `--radius-panel-inner` ใช้กับกรอบสองชั้น
-- `--spacing-*`, `--shadow-*`, `--duration-*`, `--ease-standard` ใช้กับระยะ, เงา และ motion
-
-เพิ่ม `dark` บน html เพื่อใช้ชุดสีมืด ThemeProvider ดูแลการเลือก light/dark/system และติดตาม system preference
-
-## Skills และกฎสำหรับ coding agents
-
-`.agents/skills` มี better-ui, better-accessibility, better-layout, better-colors, better-typography, better-writing, double-border, animate และ animation-performance พร้อมเอกสารอ้างอิงของแต่ละ skill
-
-- better-* มาจาก https://github.com/jakubkrehel/skills
-- animate และ animation-performance มาจาก https://github.com/emilkowalski/skills
-- double-border เป็น skill ที่สร้างขึ้นสำหรับโปรเจกต์ต้นทาง
-- skills-lock.json เก็บที่มาและ hash ของ skills ที่ติดตั้งด้วย CLI
-- AGENTS.md และ .cursor/rules ระบุแนวทางการทำงานกับ starter
-
-Skills เป็นแนวทางให้ coding agent ใช้ตอนพัฒนา ไม่ต้องโหลดใน runtime ของเว็บ
-
-## ตรวจงาน
+## Checks
 
 ```sh
 npm run typecheck
@@ -98,6 +50,18 @@ npm run lint
 npm run build
 ```
 
-ดูผลการตรวจของชุดที่ส่งมอบใน VALIDATION.md
+`npm run lint` runs ESLint. `.oxlintrc.json` adds design-system rules from [outtrue](https://github.com/jakubkrehel/outtrue) and code-quality rules from [landmines](https://github.com/interfere-inc/landmines):
 
-# Dashboard-Demo
+```sh
+npx oxlint
+```
+
+The oxlint check does not pass yet. Most findings come from the design system described in `AGENTS.md`, which has not been built.
+
+## Guidance for coding agents
+
+`AGENTS.md` and `.cursor/rules` describe the project conventions. `.agents/skills` bundles design, accessibility and animation skills, and `skills-lock.json` records the source of those installed with the CLI. Many come from [jakubkrehel/skills](https://github.com/jakubkrehel/skills) and [emilkowalski/skills](https://github.com/emilkowalski/skills). The app does not load them at runtime.
+
+## License
+
+[MIT](LICENSE). The skills in `.agents/skills` that come from other authors stay under their original terms and are not covered by this license.
