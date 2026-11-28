@@ -18,7 +18,7 @@ export const viewport: Viewport = {
   ],
 };
 
-export const metadata = { title: "AI & Robotics Workspace", description: "Workspace for AI & Robotics" };
+export const metadata = { title: "Dashboard DEMO", description: "Workspace" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
